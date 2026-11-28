@@ -1,0 +1,129 @@
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Disproof and Exact Threshold for the Fanelli-Moscardelli Approximate Stable Roommates Conjecture"
+  description: >-
+    Complete Lean 4 formalization disproving the Fanelli-Moscardelli tight
+    threshold conjecture (google-deepmind/formal-conjectures Issue #7848) and
+    determining the exact full-parity rank-improvement stability threshold
+    K(N) = ceil(N/2) - 1 for all N >= 13 (both even N = 2m >= 14 and odd
+    N = 2m - 1 >= 13), together with K(2m) <= m - 1 for all m >= 7.
+  authors:
+    - "Rex Zheng"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Rex Zheng"
+
+classification:
+  arxiv: ["math.CO", "cs.GT"]
+  msc2020: ["05C70", "91B68", "91A12"]
+
+sources:
+  - title: "Complete disproof and exact threshold K(N) = ceil(N/2) - 1 (N >= 13) for the Fanelli-Moscardelli approximate stable roommates conjecture"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First formalization and proof of the full-parity upper bound K(2m) <= m - 1
+      for all m >= 7 and the exact stability threshold K(N) = ceil(N/2) - 1 for
+      all N >= 13, via Tutte 1-factor reduction, multi-cycle alternating-path
+      surgery, and Z_{2k} disjoint union C_3 lower-bound profiles.
+  - title: "Approximately Stable Matching"
+    authors:
+      - "Angelo Fanelli"
+      - "Luca Moscardelli"
+    id: "https://doi.org/10.3233/FAIA251234"
+    type: "article"
+    location: "ECAI 2025, Frontiers in Artificial Intelligence and Applications"
+    relationship: "background"
+    note: "Source paper posing the conjecture K(N) = ceil(N/2) for sufficiently large N."
+  - title: "Disproof of the Fanelli-Moscardelli conjecture for odd markets (K(2m+1) <= m for m >= 3)"
+    authors:
+      - "Salem Levinstein"
+    id: "https://aixiv.org/abs/2611.02865"
+    type: "article"
+    location: "aiXiv:2611.02865; Zenodo doi:10.5281/zenodo.24519727 (Nov 25, 2026)"
+    relationship: "background"
+    note: >-
+      Independent odd-market disproof K(2m+1) <= m for m >= 3; our work resolves
+      the strictly stronger even-market bound K(2m) <= m - 1 (m >= 7) and the
+      exact full-parity threshold K(N) = ceil(N/2) - 1 for all N >= 13.
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000064&version=1"
+    relationship: "supersedes"
+    note: >-
+      PALOMAR-2026-11-27-000064 (linked in formal-conjectures PR #8470 by
+      Heman10x-NGU, Nov 27, 2026) formalizes an odd-market-only disproof
+      K(2m+1) <= m (m >= 3) refuting K(N) = ceil(N/2). This formalization
+      strictly strengthens the result to all N >= 13 (even and odd) with exact
+      equality K(N) = ceil(N/2) - 1.
+
+status:
+  scope: >-
+    Fully formalized without sorry or custom axioms: (1) lower bound
+    K(N) >= ceil(N/2) - 1 for all N >= 7; (2) even-market upper bound
+    K(2m) <= m - 1 for all m >= 7; (3) full-parity exact threshold
+    K(N) = ceil(N/2) - 1 for all N >= 13; (4) disproof of the conjectured
+    asymptotic equality K(N) = ceil(N/2). Small cases N = 3..12 are outside
+    the asymptotic formalization scope (verified separately via SAT/DRAT).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["gpt-6-sol", "claude-opus-4-6"]
+      framework: "Antigravity Multi-Agent Swarm + Lean 4.33.1 + SAT/DRAT Falsification Gate"
+      tool_setup: >-
+        Lean 4 core proof development across 17 Init-only modules bridged to
+        Mathlib v4.33.1 via MathlibBridge.lean, gated by SAT/DRAT counterexample
+        search and read-only Codex verification.
+      cost:
+        wall_time: "multi-round development"
+        spend_usd: "not tracked"
+        hardware: "Apple Silicon macOS local workstation"
+      prompting_notes: "Structured multi-round proof engineering with automated Lean typechecking."
+  spend_usd: "not tracked"
+  notes: >-
+    All theorem statements and proof terms are kernel-checked in Lean 4.33.1
+    using only [propext, Classical.choice, Quot.sound].
+
+fidelity:
+  divergences: >-
+    None known. Challenge.lean reproduces the exact Roommates definitions from
+    FormalConjecturesForMathlib.Combinatorics.Roommates and the exact statement
+    surface of FormalConjectures.Paper.ApproximatelyStableMatching.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Automated Lean 4.33.1 kernel & statement-equivalence verification"
+    - "Codex gpt-6-sol xhigh external audit"
+  notes: >-
+    Verified that all 17 core modules + MathlibBridge.lean + Solution.lean compile
+    with zero sorry/admit/axiom/native_decide/unsafe/implemented_by/extern and
+    standard axioms only, and cross-checked directly against formal-conjectures.
+
+alignment:
+  namespace: "FanelliMoscardelliProof"
+  statements:
+    - source: "Fanelli-Moscardelli Conjecture (ECAI 2025 / formal-conjectures #7848)"
+      lean: "FanelliMoscardelliProof.fanelli_moscardelli_disproved"
+      module: "Solution"
+      status: "proved"
+      note: "Exact negation of FormalConjectures.Paper.ApproximatelyStableMatching.stability_threshold_tight."
+    - source: "Exact full-parity threshold K(N) = ceil(N/2) - 1 for N >= 13"
+      lean: "FanelliMoscardelliProof.stability_threshold_exact_ge_13"
+      module: "Solution"
+      status: "proved"
+      note: "Proves Roommates.stabilityThreshold N = (N + 1) / 2 - 1 for all N >= 13."
+    - source: "Even-market upper bound K(2m) <= m - 1 for m >= 7"
+      lean: "FanelliMoscardelliProof.even_allProfiles_admit_k_stable_ge_7"
+      module: "Solution"
+      status: "proved"
+      note: "Proves every complete strict profile on 2m agents (m >= 7) admits an (m - 1)-stable matching."
+
+acknowledgements: >-
+  Mathlib4 (v4.33.1), Google DeepMind formal-conjectures, and the Palomar Registry.

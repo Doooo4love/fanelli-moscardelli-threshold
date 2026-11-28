@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FanelliMoscardelliProof.fanelli_moscardelli_disproved",
+    "FanelliMoscardelliProof.stability_threshold_exact_ge_13",
+    "FanelliMoscardelliProof.even_allProfiles_admit_k_stable_ge_7"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

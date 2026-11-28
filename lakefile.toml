@@ -1,0 +1,19 @@
+name = "FanelliMoscardelli"
+version = "0.1.0"
+defaultTargets = ["FanelliMoscardelli", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "FanelliMoscardelli"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

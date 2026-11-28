@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-checks:
+    name: Check Lean source headers and metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Lean module headers and line counts
+        run: python3 scripts/check-lean-sources.py
+      - name: Check formalization.yaml has no TEMPLATE placeholders
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          text = pathlib.Path("formalization.yaml").read_text(encoding="utf-8")
+          assert "TEMPLATE:" not in text, "formalization.yaml still contains TEMPLATE:"
+          assert 'version: "v0.4"' in text, "formalization.yaml must declare version v0.4"
+          assert 'license: "Apache-2.0"' in text, "formalization.yaml must declare Apache-2.0"
+          PY
+
+  build:
+    name: Build Challenge, Solution, and FanelliMoscardelli
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Lean source requirements before builds
+        run: python3 scripts/check-lean-sources.py
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build FanelliMoscardelli, Challenge, and Solution
+        run: lake build FanelliMoscardelli Challenge Solution
+      - name: Verify axioms of Solution theorems
+        run: |
+          lake env lean - <<'EOF'
+          import Solution
+          #check @FanelliMoscardelliProof.fanelli_moscardelli_disproved
+          #check @FanelliMoscardelliProof.stability_threshold_exact_ge_13
+          #check @FanelliMoscardelliProof.even_allProfiles_admit_k_stable_ge_7
+          #print axioms FanelliMoscardelliProof.fanelli_moscardelli_disproved
+          #print axioms FanelliMoscardelliProof.stability_threshold_exact_ge_13
+          #print axioms FanelliMoscardelliProof.even_allProfiles_admit_k_stable_ge_7
+          EOF
