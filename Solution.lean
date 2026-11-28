@@ -76,13 +76,11 @@ theorem CompleteProfile.partnerRank_le {n : ℕ} (p : CompleteProfile n) (i j : 
 /-- Every complete preference profile admits a positive stability threshold. -/
 theorem exists_stabilityThreshold (n : ℕ) :
     ∃ k : ℕ, 0 < k ∧ ∀ p : CompleteProfile n,
-      ∃ μ : Matching (Fin n), IsKStable ⊤ p.partnerRank k μ := by
-  refine ⟨n + 1, Nat.zero_lt_succ _, fun p ↦ ⟨emptyMatching _, ?_⟩⟩
-  refine ⟨isAcceptable_emptyMatching _, fun i j h ↦ ?_⟩
-  have hbound := p.partnerRank_le i ((emptyMatching (Fin n)).val i)
-  have hpositive : 0 < p.partnerRank i j := Nat.zero_lt_succ _
-  rcases h with ⟨_, _, hi, _⟩
-  omega
+      ∃ μ : Matching (Fin n), IsKStable ⊤ p.partnerRank k μ :=
+  ⟨n + 1, Nat.zero_lt_succ n, fun p ↦ ⟨emptyMatching (Fin n),
+    ⟨isAcceptable_emptyMatching (⊤ : SimpleGraph (Fin n)), fun i j h ↦
+      Nat.not_lt_of_ge (Nat.le_trans h.2.2.1 (p.partnerRank_le i ((emptyMatching (Fin n)).val i)))
+        (Nat.lt_of_lt_of_le (Nat.lt_succ_self n) (Nat.le_add_left (n + 1) (p.partnerRank i j)))⟩⟩⟩
 
 open scoped Classical in
 /-- The least positive $k$ for which every complete profile has a $k$-stable matching. -/

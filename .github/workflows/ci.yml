@@ -55,7 +55,7 @@ jobs:
         run: lake build FanelliMoscardelli Challenge Solution
       - name: Verify axioms of Solution theorems
         run: |
-          lake env lean - <<'EOF'
+          lake env lean --stdin <<'EOF'
           import Solution
           #check @FanelliMoscardelliProof.fanelli_moscardelli_disproved
           #check @FanelliMoscardelliProof.stability_threshold_exact_ge_13
