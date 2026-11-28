@@ -1,6 +1,6 @@
 # Fanelli-Moscardelli Approximate Stable Roommates Threshold: Disproof & Exact Threshold (`N ≥ 13`)
 
-Machine-checked Lean 4 (`v4.33.1`) formalization disproving the **Fanelli–Moscardelli tight threshold conjecture** (`google-deepmind/formal-conjectures` Issue `#7848`) and establishing the exact full-parity rank-improvement stability threshold for all sufficiently large markets:
+Machine-checked Lean 4 (`v4.36.0`) formalization disproving the **Fanelli–Moscardelli tight threshold conjecture** (`google-deepmind/formal-conjectures` Issue `#7848`) and establishing the exact full-parity rank-improvement stability threshold for all sufficiently large markets:
 
 $$K(N) = \lceil N / 2 \rceil - 1 \quad \text{for all } N \ge 13$$
 
@@ -19,7 +19,7 @@ Declared in [`Challenge.lean`](Challenge.lean) and proved without `sorry` in [`S
 
 ## Repository Structure
 
-- [`Challenge.lean`](Challenge.lean): Minimal audited statement surface (`≤ 150` lines) inlining the exact `Roommates` definitions from `FormalConjecturesForMathlib.Combinatorics.Roommates` with Mathlib `v4.33.1` imports only.
+- [`Challenge.lean`](Challenge.lean): Minimal audited statement surface (`≤ 150` lines) inlining the exact `Roommates` definitions from `FormalConjecturesForMathlib.Combinatorics.Roommates` with Mathlib `v4.36.0` imports only.
 - [`Solution.lean`](Solution.lean): Zero-`sorry` proofs of the three headline theorems via `FanelliMoscardelliBridge`.
 - [`FanelliMoscardelli/`](FanelliMoscardelli/):
   - `Problem2_Defs.lean` .. `Problem2_Round7_Disproof.lean`: Pure Lean 4 core (`Init`-only) formalization of the $\mathbb{Z}_{2k} \sqcup C_3$ lower-bound family ($N \ge 7$), parity bridge, Lovász/Tutte 1-factor theorem, enemy-avoidance dichotomy, multi-cycle alternating-path surgery, and $t = m - 2$ ($m \ge 7$) closure.

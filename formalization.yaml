@@ -40,7 +40,7 @@ sources:
   - title: "Disproof of the Fanelli-Moscardelli conjecture for odd markets (K(2m+1) <= m for m >= 3)"
     authors:
       - "Salem Levinstein"
-    id: "https://aixiv.org/abs/2611.02865"
+    id: "https://aixiv.online/abs/2611.02865"
     type: "article"
     location: "aiXiv:2611.02865; Zenodo doi:10.5281/zenodo.24519727 (Nov 25, 2026)"
     relationship: "background"
@@ -75,10 +75,10 @@ automation:
   methods:
     - method: "autonomous"
       models: ["gpt-6-sol", "claude-opus-4-6"]
-      framework: "Antigravity Multi-Agent Swarm + Lean 4.33.1 + SAT/DRAT Falsification Gate"
+      framework: "Antigravity Multi-Agent Swarm + Lean 4.36.0 + SAT/DRAT Falsification Gate"
       tool_setup: >-
         Lean 4 core proof development across 17 Init-only modules bridged to
-        Mathlib v4.33.1 via MathlibBridge.lean, gated by SAT/DRAT counterexample
+        Mathlib v4.36.0 via MathlibBridge.lean, gated by SAT/DRAT counterexample
         search and read-only Codex verification.
       cost:
         wall_time: "multi-round development"
@@ -87,7 +87,7 @@ automation:
       prompting_notes: "Structured multi-round proof engineering with automated Lean typechecking."
   spend_usd: "not tracked"
   notes: >-
-    All theorem statements and proof terms are kernel-checked in Lean 4.33.1
+    All theorem statements and proof terms are kernel-checked in Lean 4.36.0
     using only [propext, Classical.choice, Quot.sound].
 
 fidelity:
@@ -99,7 +99,7 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers:
-    - "Automated Lean 4.33.1 kernel & statement-equivalence verification"
+    - "Automated Lean 4.36.0 kernel & statement-equivalence verification"
     - "Codex gpt-6-sol xhigh external audit"
   notes: >-
     Verified that all 17 core modules + MathlibBridge.lean + Solution.lean compile
@@ -126,4 +126,4 @@ alignment:
       note: "Proves every complete strict profile on 2m agents (m >= 7) admits an (m - 1)-stable matching."
 
 acknowledgements: >-
-  Mathlib4 (v4.33.1), Google DeepMind formal-conjectures, and the Palomar Registry.
+  Mathlib4 (v4.36.0), Google DeepMind formal-conjectures, and the Palomar Registry.
